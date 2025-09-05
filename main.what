@@ -1,11 +1,50 @@
+NOTE The Feline-bonacci Sequence Generator
+NOTE by a true WTFTIH enthusiast
 
-NOTE yay... type... safety...
+NOTE Initialize our base numbers and a counter
+PURR a 0
+PURR b 1
+PURR counter 0
+PURR limit 8  NOTE Let's generate the first 8 numbers
 
-NOTE this is int
-purr test 100
+NOTE And a temp variable for our calculations
+PURR temp 0
 
-NOTE this is... uh... uhh... STRING! yeah! string! damn, i almost forgot the name
-wool test1 hello
+NOTE Put the core variables in the box for the cats.
+NOTE The limit and temp can stay on the floor for now.
+BOX a
+BOX b
+BOX counter
 
-print 12
-print test1
+MEOW Generating the Feline-bonacci Sequence:
+
+CAT loop_start
+
+    NOTE Check if we've generated enough numbers
+    BOX limit          NOTE The cat needs to see the limit now
+    IF counter >= limit PET end_program
+    FLOOR limit        NOTE Okay, cat's seen it. Back to the floor.
+
+    PRINT no_nl a
+    MEOW no_nl ,
+
+    NOTE The magic happens here
+    BOX temp           NOTE Bring in the temp variable for the swap
+    ADD a b temp       NOTE temp = a + b
+
+    VARIABLE a $b     NOTE a = b
+    VARIABLE b $temp    NOTE b = temp
+
+    FLOOR temp         NOTE Temp has served its purpose. To the floor!
+
+    NOTE Increment the counter
+    PURR one 1         NOTE Can't add a raw number, must use a PURR
+    BOX one
+    ADD counter one counter
+    FLOOR one          NOTE one is no longer needed in the box
+
+    PET loop_start
+
+CAT end_program
+
+MEOW ...and that's that!

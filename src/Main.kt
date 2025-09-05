@@ -1,5 +1,6 @@
 import thing.*
 import java.io.File
+import kotlin.system.exitProcess
 
 
 var box = hashMapOf<String, Token>(
@@ -7,9 +8,11 @@ var box = hashMapOf<String, Token>(
     "FALSE" to IntToken(1)
 )
 
-var floor = hashMapOf<String, Token>(
+var checkpoints = hashMapOf<String, Int>()
 
-)
+var floor = HashMap<String, Token>()
+
+var lineIndex = -1
 
 fun toToken(what: String?): Token {
     if (what == null) {
@@ -40,83 +43,131 @@ inline fun <reified T: Any> getValue(what: Token?): T? {
     return (what.value as T)
 }
 
-fun main() {
-    val file = File("main.what")
+fun processCommand(opcode: String, args: List<String>) {
+    when (opcode) {
+        "variable" -> {
+            if (box.keys.size == 10) {
+                throw Exception("THE BOX IS FULL. PLEASE, DON'T DO THIS TO THE CATS. IT'S VERY CLUTTERED IN THERE.")
+            }
+            box[args[0]] = toToken(args[1])
+        }
+        "purr" -> {
+            box[args[0]] = IntToken(args[1].toInt())
+        }
+        "wool" -> {
+            box[args[0]] = StringToken(args[1])
+        }
+        "floor" -> {
+            floor[args[0]] = box[args[0]]!!
+            box.remove(args[0])
+        }
+        "box" -> {
+            box[args[0]] = floor[args[0]]!!
+            floor.remove(args[0])
+        }
+        "note" -> {
+            // absolutely breathtaking implementation right here
+        }
+        "cat" -> {
 
-    file.bufferedReader().useLines { lines ->
+        }
+        "add" -> {
+            if (!box.contains(args[0])) {
+                throw ToyNotFoundException("THE CATS IN THE BOX HAVEN'T BEEN ABLE TO FIND THE VARIABLE '${args[0]}'. NOW THEY'RE SAD. YOU MONSTER.")
+            }
 
-        lines.forEach { line ->
+            if (!box.contains(args[1])) {
+                throw ToyNotFoundException("THE CATS IN THE BOX HAVEN'T BEEN ABLE TO FIND THE VARIABLE '${args[1]}'. NOW THEY'RE SAD. YOU MONSTER.")
+            }
 
-            val things = line.split(" ").toMutableList()
-            when (things[0].lowercase()) {
-                "variable" -> {
-                    if (box.keys.size > 10) {
-                        throw Exception("THE BOX IS FULL. PLEASE, DON'T DO THIS TO THE CATS. IT'S VERY CLUTTERED IN THERE.")
-                    }
-                    box[things[1]] = toToken(things[2])
-                }
-                "purr" -> {
-                    box[things[1]] = IntToken(things[2].toInt())
-                }
-                "wool" -> {
-                    box[things[1]] = StringToken(things[2])
-                }
-                "floor" -> {
-                    floor[things[1]] = box[things[1]]!!
-                    box.remove(things[1])
-                }
-                "box" -> {
-                    box[things[1]] = floor[things[1]]!!
-                    floor.remove(things[1])
-                }
-                "note" -> {
-                    // absolutely breathtaking implementation right here
-                }
-                "add" -> {
-                    if (!box.contains(things[1])) {
-                        throw ToyNotFoundException("THE CATS IN THE BOX HAVEN'T BEEN ABLE TO FIND THE TOY '${things[1]}'. NOW THEY'RE SAD. YOU MONSTER.")
-                    }
+            if (box[args[0]] !is IntToken) {
+                throw IncorrectTypeException("VARIABLE ${args[1]} IS NOT OF TYPE PURR.")
+            }
 
-                    if (!box.contains(things[2])) {
-                        throw ToyNotFoundException("THE CATS IN THE BOX HAVEN'T BEEN ABLE TO FIND THE TOY '${things[2]}'. NOW THEY'RE SAD. YOU MONSTER.")
-                    }
+            if (box[args[1]] !is IntToken) {
+                throw IncorrectTypeException("VARIABLE ${args[1]} IS NOT OF TYPE PURR.")
+            }
 
-                    if (box[things[1]] !is IntToken) {
-                        throw IncorrectTypeException("VARIABLE ${things[2]} IS NOT OF TYPE PURR.")
-                    }
-
-                    if (box[things[2]] !is IntToken) {
-                        throw IncorrectTypeException("VARIABLE ${things[2]} IS NOT OF TYPE PURR.")
-                    }
-
-                    box[things[3]] = toToken(
-                        (getValue<Int>(box[things[1]])!! + getValue<Int>(box[things[2]])!!).toString()
-                    )
+            box[args[2]] = toToken(
+                (getValue<Int>(box[args[0]])!! + getValue<Int>(box[args[1]])!!).toString()
+            )
+        }
+        "print" -> {
+            when (args[0]) {
+                "no_nl" -> {
+                    print(getValue<Any>(box[args.drop(1)[1]]))
                 }
-                "print" -> {
-                    when (things[1]) {
-                        "no_nl" -> {
-                            print(getValue<Any>(box[things.drop(1)[1]]))
-                        }
-                        else -> {
-                            println(getValue<Any>(box[things[1]]))
-                        }
-                    }
-                }
-                "meow" -> {
-                    when (things[1]) {
-                        "GOODBYE" -> {
-                            return@useLines
-                        }
-                        "no_nl" -> {
-                            print(things.drop(2).joinToString(" "))
-                        }
-                        else -> {
-                            println(things.drop(1).joinToString(" "))
-                        }
-                    }
+                else -> {
+                    println(getValue<Any>(box[args[0]]))
                 }
             }
+        }
+        "meow" -> {
+            when (args[0]) {
+                "GOODBYE" -> {
+                    exitProcess(0)
+                }
+                "no_nl" -> {
+                    print(args.drop(1).joinToString(" "))
+                }
+                else -> {
+                    println(args.drop(0).joinToString(" "))
+                }
+            }
+        }
+        "if" -> {
+            val toCompare = box[args[2]]!!.value
+            val beingCompare = box[args[0]]!!.value
+            if (toCompare is Int && beingCompare is Int){
+                if(
+                    when (args[1]) {
+                        "=" -> {
+                            beingCompare == toCompare
+                        }
+                        ">" -> {
+                            beingCompare > toCompare
+                        }
+                        "<" -> {
+                            beingCompare < toCompare
+                        }
+                        ">=" -> {
+                            beingCompare >= toCompare
+                        }
+                        "<=" -> {
+                            beingCompare <= toCompare
+                        }
+                        else -> false
+                    }
+                    )
+                {
+                    processCommand(args[3], args.drop(4))
+                }
+            }
+        }
+        "pet" -> {
+            lineIndex = checkpoints[args[0]]!!
+        }
+    }
+}
+
+fun main() {
+    val file = File("main.what")
+    file.bufferedReader().useLines { lines ->
+        val lines = lines.toList()
+
+        for (line in lines.withIndex()) {
+            if (line.value.split(" ")[0].lowercase() == "cat") {
+                checkpoints[line.value.trim().split(" ")[1]] = line.index - 1
+            }
+        }
+
+        while (lineIndex < lines.size - 1) {
+            lineIndex += 1
+
+            val line = lines[lineIndex].trim().split(" ")
+
+            processCommand(line[0].lowercase(), line.drop(1))
+
         }
     }
 }
