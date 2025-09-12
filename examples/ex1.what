@@ -1,58 +1,58 @@
-NOTE <- isso aqui são comentarios
-NOTE se uma linha começar com isso, vai ser ignorado
+NOTE ""<- isso aqui são comentarios"
+NOTE "se uma linha começar com isso, vai ser ignorado"
 
-NOTE isso daq cria a variavel "A" com o valor... 10
+NOTE "isso daq cria a variavel "A" com o valor... 10"
 VARIABLE A 10
-NOTE isso daq cria a variavel "B" com o valor "oi"
+NOTE "isso daq cria a variavel "B" com o valor "oi""
 VARIABLE B "oi"
-NOTE isso daq... eh a mesma coisa doq acima
+NOTE "isso daq... eh a mesma coisa doq acima"
 VARIABLE B oi
 
-NOTE "PRINT" imprime o VALOR de uma variavel
+NOTE """PRINT" imprime o VALOR de uma variavel"
 PRINT B
 
-NOTE (vai dar "oi")
+NOTE ""(vai dar "oi")""
 
-NOTE "MEOW" imprime qualquer coisa que estiver na frente, COMO SE FOSSE TEXTO. OU SEJA, NAO BOTA VARIAVEIS NO MEOW.
+NOTE """MEOW" imprime qualquer coisa que estiver na frente, COMO SE FOSSE TEXTO. OU SEJA, NAO BOTA VARIAVEIS NO MEOW."
 MEOW isso eh basicamente um "print" em outras linguas inferiores kakak
 
-NOTE coisas q imprimem, ou seja, MEOW e PRINT, tem o modificador "no_nl", que, basicamente, não cria uma nova linha no terminal, e tu tem q...
-NOTE botar a linha tu mesmo
+NOTE "coisas q imprimem, ou seja, MEOW e PRINT, tem o modificador "no_nl", que, basicamente, não cria uma nova linha no terminal, e tu tem q..."
+NOTE "botar a linha tu mesmo"
 
 MEOW no_nl o valor de B é
 PRINT B
-NOTE (vai dar "o valor de B é oi")
+NOTE ""(vai dar "o valor de B é oi")""
 
 MEOW no_nl o valor de B é
 PRINT no_nl B
 MEOW  e eh isso o programa.
-NOTE (vai dar "o valor de B é oi e eh isso o programa.")
+NOTE ""(vai dar "o valor de B é oi e eh isso o programa.")""
 
-NOTE cada variavel entra numa "caixa" virtual, aonde tem gatinhos la dentro. eh eles q fazem o interpretador funcionar.
-NOTE caso voce tenha mais de 10 variaveis na caixa... la vai ficar apertado, e tipo, isso n eh legal
+NOTE "cada variavel entra numa "caixa" virtual, aonde tem gatinhos la dentro. eh eles q fazem o interpretador funcionar."
+NOTE "caso voce tenha mais de 10 variaveis na caixa... la vai ficar apertado, e tipo, isso n eh legal"
 
 VARIABLE A 21
 VARIABLE B 19
 
-NOTE para tirar a variavel da caixa e colocar no chao, voce usa...
+NOTE "para tirar a variavel da caixa e colocar no chao, voce usa..."
 
 FLOOR A
 
-NOTE isso vai tirar a variavel da caixa, e dar espaço pra mais uma variavel na caixa.
-NOTE só que, note:
+NOTE "isso vai tirar a variavel da caixa, e dar espaço pra mais uma variavel na caixa."
+NOTE "só que, note:"
 PRINT A
 
-NOTE isso vai imprimir ZERO. porque os gatos n conseguem alcançar o valor, pq n ta dentro da caixa.
-NOTE pra colocar A dentro da caixa,
+NOTE "isso vai imprimir ZERO. porque os gatos n conseguem alcançar o valor, pq n ta dentro da caixa."
+NOTE "pra colocar A dentro da caixa,"
 
 BOX A
 
-NOTE agora sim, tu pode fazer as coisas.
+NOTE "agora sim, tu pode fazer as coisas."
 
 
-NOTE para adicionar...
-NOTE voce precisa de 2 variaveis, e uma variavel que o resultado vai para.
+NOTE "para adicionar..."
+NOTE "voce precisa de 2 variaveis, e uma variavel que o resultado vai para."
 
 ADD A B C
 
-NOTE isso adiciona o valor de A, com B, e bota o resultado em C.
+NOTE "isso adiciona o valor de A, com B, e bota o resultado em C."
